@@ -19,14 +19,14 @@ resource "azurerm_private_dns_zone" "dns" {
   }
 }
 
+
 resource "azurerm_private_dns_zone_virtual_network_link" "link" {
+
   for_each = var.private_dns_zones
 
   name = "${each.key}-vnet-link"
 
-  resource_group_name = data.azurerm_resource_group.rg[each.key].name
-
-  private_dns_zone_name = azurerm_private_dns_zone.dns[each.key].name
+  private_dns_zone_id = azurerm_private_dns_zone.dns[each.key].id
 
   virtual_network_id = data.azurerm_virtual_network.vnet[each.key].id
 
